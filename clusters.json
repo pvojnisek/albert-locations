@@ -1,0 +1,162 @@
+[
+  {
+    "center": {
+      "lat": 47.528279365079364,
+      "lon": 19.038269444444445
+    },
+    "radius": 55.9,
+    "count": 7,
+    "images": [
+      "d3a30cb7384d545ff917cc26de10c299.jpg",
+      "c07f455c469e54639756e24555e6da84.jpg",
+      "c7ac95df0fc5e654a2876fd9c3f50079.jpg",
+      "f9511d51d0ce5fb0f198243c65d15c2c.jpg",
+      "acece609f904a32701f62cd4d3a5a34c.jpg",
+      "7fc98c43b8a179ff817725a2f0c9f1c4.jpg",
+      "1c1eeb6ed8185af734d5915ed2fbecb7.jpg"
+    ]
+  },
+  {
+    "center": {
+      "lat": 47.529325,
+      "lon": 19.038105555555557
+    },
+    "radius": 0,
+    "count": 1,
+    "images": [
+      "f5da881da8dfd42104b3309456f7971e.jpg"
+    ]
+  },
+  {
+    "center": {
+      "lat": 47.53008923611111,
+      "lon": 19.038072222222223
+    },
+    "radius": 4.8,
+    "count": 8,
+    "images": [
+      "4f739a78a2fb0f4eee12e9423c506f8e.jpg",
+      "34697968fc5ae0670fd270cf9da032bb.jpg",
+      "fe4fc3d054aa5a37f9fdb8afa9603805.jpg",
+      "239e20ea7c161ec19d2bfeb6c8ed6d7c.jpg",
+      "2ced6b453e762191a252fa5fdbbf58ad.jpg",
+      "06c9379141ecabf6b53d6ac47bb76ff9.jpg",
+      "2e745e18dfc784205c16ec1a708c3b36.jpg",
+      "f978b41361d10f0a28433735624fbeac.jpg"
+    ]
+  },
+  {
+    "center": {
+      "lat": 47.53891284722222,
+      "lon": 19.045689583333335
+    },
+    "radius": 47.5,
+    "count": 8,
+    "images": [
+      "dd7748aaf61875e9bd052260cc966548.jpg",
+      "34c835a407496b71349ea58d6beed869.jpg",
+      "bee7539af18ec2f15cd52d5517a9a14e.jpg",
+      "2313123595a276f7161e96a978dc32f7.jpg",
+      "96f460ee6e4507d5472a96939a520cca.jpg",
+      "aafb4d585cbf400ab4a42f1957d1fb3c.jpg",
+      "03f32acc6bdc86f37d7f9110feeef7fc.jpg",
+      "4e8d7ba2e7906667afca9900b460c750.jpg"
+    ]
+  },
+  {
+    "center": {
+      "lat": 47.53913611111111,
+      "lon": 19.045113888888892
+    },
+    "radius": 0,
+    "count": 4,
+    "images": [
+      "de5129476b0c418c1d09842d08431c1d.jpg",
+      "2eacdd4c377b65c43ab38146dbb58175.jpg",
+      "605f871c5d104c07a99f12eda7bb875a.jpg",
+      "025bc482a953d8d3b4136e5476556d1f.jpg"
+    ]
+  },
+  {
+    "center": {
+      "lat": 47.53972916666667,
+      "lon": 19.046700694444446
+    },
+    "radius": 4.3,
+    "count": 4,
+    "images": [
+      "d743ef4f454ed6f5889acb9761d88b21.jpg",
+      "0d3e06947356bcfaefcb03a9c2354889.jpg",
+      "0e201feba94d9d4c96523a0a63ad230a.jpg",
+      "93994a9426d3104e75018c56ed9c56fa.jpg"
+    ]
+  },
+  {
+    "center": {
+      "lat": 47.540845000000004,
+      "lon": 19.038747222222224
+    },
+    "radius": 6.0,
+    "count": 5,
+    "images": [
+      "5faccb28637337c046f92d93932f40da.jpg",
+      "da1245c06f0c9703573f573e5a427891.jpg",
+      "5391988fd76a07232366e4458a9818ab.jpg",
+      "d3ddeac646e4cade7876816c3248c98e.jpg",
+      "ca14b494082dd2973fa65bd49fc4669e.jpg"
+    ]
+  },
+  {
+    "center": {
+      "lat": 47.58596746031746,
+      "lon": 19.046420238095237
+    },
+    "radius": 49.8,
+    "count": 7,
+    "images": [
+      "d1502809b40f7f1a9e8243ca8b3589fd.jpg",
+      "7605e964c53ca0712729893f600a2cfd.jpg",
+      "de38c856b27f94d72889676aac608b52.jpg",
+      "6f2592fe77b9d61e74116a683fc8b526.jpg",
+      "826b501da00d8470d51e19e6384e5fc5.jpg",
+      "3dbcb2d531872cf1a66f5dd74adda123.jpg",
+      "318b1b1dbf10f56bd3213f2484591eff.jpg"
+    ]
+  },
+  {
+    "center": {
+      "lat": 47.58617070707071,
+      "lon": 19.045010606060604
+    },
+    "radius": 29.1,
+    "count": 11,
+    "images": [
+      "6de4f002408eccb7bc4f71da692d8c77.jpg",
+      "965a78660d2678d08bc7d7f5b791495d.jpg",
+      "d10c12f5d16170aae1d879c7e1cb423f.jpg",
+      "9e5fa1bea2d7ac9fbbad458bd9f8a574.jpg",
+      "151cdc91c2ba4a5b84ddcbc77d88c09e.jpg",
+      "1be505d7c97310d6f78186de59dd9eec.jpg",
+      "f5933d0b4bdd3ca761b0a518f007faad.jpg",
+      "ace64a1448e3580b7b774904e3b80422.jpg",
+      "b54283d7d9b7bc96f17f61d9b63e24ba.jpg",
+      "862a2d1b7110ddb7b07fbf923cd31cc2.jpg",
+      "398267f088a0df1cc0f0e89f87a47cc1.jpg"
+    ]
+  },
+  {
+    "center": {
+      "lat": 47.59006666666667,
+      "lon": 19.04846666666667
+    },
+    "radius": 0,
+    "count": 5,
+    "images": [
+      "37b8057c9964558cdf764749c0f05078.jpg",
+      "9cb7a8070907acad8ad123a5e56232dd.jpg",
+      "c9db0792667c065968e1ddbd1559b803.jpg",
+      "7157e36d1a25d5d9be59376d122ec205.jpg",
+      "41b01c912fd156c8bfee0f088615fc31.jpg"
+    ]
+  }
+]

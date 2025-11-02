@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albert Szobor - Photo Locations</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        #map { width: 100vw; height: 100vh; }
+        .popup-content { max-width: 400px; max-height: 500px; overflow-y: auto; }
+        .popup-content h3 { margin: 0 0 12px 0; font-size: 16px; color: #333; }
+        .thumbnail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+        .thumbnail { width: 100%; aspect-ratio: 1; object-fit: cover; cursor: pointer; border-radius: 4px; transition: transform 0.2s, box-shadow 0.2s; }
+        .thumbnail:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 10000; align-items: center; justify-content: center; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 4px; }
+        .lightbox-close { position: absolute; top: 20px; right: 30px; font-size: 40px; color: white; cursor: pointer; user-select: none; }
+        .lightbox-close:hover { color: #ccc; }
+        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 48px; color: white; cursor: pointer; user-select: none; padding: 20px; background: rgba(0,0,0,0.3); border-radius: 4px; transition: background 0.2s; }
+        .lightbox-nav:hover { background: rgba(0,0,0,0.6); }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+        .lightbox-counter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; font-size: 14px; background: rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 4px; }
+        .cluster-info { font-size: 11px; color: #666; margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee; }
+        .loading { text-align: center; padding: 20px; color: #666; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <span class="lightbox-nav lightbox-prev">&#8249;</span>
+        <span class="lightbox-nav lightbox-next">&#8250;</span>
+        <img id="lightbox-img" src="" alt="Full size image">
+        <div class="lightbox-counter"><span id="current-index">1</span> / <span id="total-images">1</span></div>
+    </div>
+
+    <script>
+        // Initialize map centered on Budapest
+        const map = L.map('map').setView([47.56, 19.043], 13);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        const lightboxPrev = document.querySelector('.lightbox-prev');
+        const lightboxNext = document.querySelector('.lightbox-next');
+        const currentIndexEl = document.getElementById('current-index');
+        const totalImagesEl = document.getElementById('total-images');
+
+        let currentImages = [];
+        let currentIndex = 0;
+
+        function openLightbox(imageSrc, imagesArray = [imageSrc]) {
+            currentImages = imagesArray;
+            currentIndex = currentImages.indexOf(imageSrc);
+            if (currentIndex === -1) currentIndex = 0;
+
+            showImage(currentIndex);
+            lightbox.classList.add('active');
+
+            // Disable map keyboard controls
+            map.keyboard.disable();
+        }
+
+        function showImage(index) {
+            if (currentImages.length === 0) return;
+
+            // Wrap around
+            if (index < 0) index = currentImages.length - 1;
+            if (index >= currentImages.length) index = 0;
+
+            currentIndex = index;
+            lightboxImg.src = currentImages[currentIndex];
+            currentIndexEl.textContent = currentIndex + 1;
+            totalImagesEl.textContent = currentImages.length;
+        }
+
+        function nextImage() {
+            showImage(currentIndex + 1);
+        }
+
+        function prevImage() {
+            showImage(currentIndex - 1);
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lightboxImg.src = '';
+            currentImages = [];
+
+            // Re-enable map keyboard controls
+            map.keyboard.enable();
+        }
+
+        lightboxClose.onclick = closeLightbox;
+        lightboxPrev.onclick = prevImage;
+        lightboxNext.onclick = nextImage;
+
+        lightbox.onclick = (e) => {
+            if (e.target === lightbox || e.target === lightboxClose) {
+                closeLightbox();
+            }
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                e.stopPropagation();
+                prevImage();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                e.stopPropagation();
+                nextImage();
+            }
+        });
+
+        // Load and display clusters
+        fetch('clusters.json')
+            .then(response => response.json())
+            .then(clusters => {
+                let bounds = [];
+
+                clusters.forEach((cluster, idx) => {
+                    const { center, radius, count, images } = cluster;
+                    const latLng = [center.lat, center.lon];
+                    bounds.push(latLng);
+
+                    // Create circle for cluster
+                    const circle = L.circle(latLng, {
+                        color: '#e74c3c',
+                        fillColor: '#e74c3c',
+                        fillOpacity: 0.4,
+                        radius: Math.max(radius, 10), // Minimum 10m for visibility
+                        weight: 2
+                    }).addTo(map);
+
+                    // Prepare image paths array for lightbox navigation
+                    const imagePaths = images.map(f => `images/${f}`);
+
+                    // Create popup content
+                    let popupContent = `
+                        <div class="popup-content">
+                            <h3>Location ${idx + 1} (${count} image${count > 1 ? 's' : ''})</h3>
+                            <div class="thumbnail-grid" data-cluster="${idx}">
+                    `;
+
+                    images.forEach(filename => {
+                        popupContent += `
+                            <img src="images/${filename}"
+                                 alt="${filename}"
+                                 class="thumbnail"
+                                 data-image-src="images/${filename}"
+                                 loading="lazy">
+                        `;
+                    });
+
+                    popupContent += `
+                            </div>
+                            <div class="cluster-info">
+                                Radius: ${radius.toFixed(1)}m<br>
+                                Coordinates: ${center.lat.toFixed(6)}, ${center.lon.toFixed(6)}
+                            </div>
+                        </div>
+                    `;
+
+                    circle.bindPopup(popupContent, {
+                        maxWidth: 420,
+                        minWidth: 300
+                    });
+
+                    // Add marker for better visibility
+                    L.circleMarker(latLng, {
+                        radius: 6,
+                        fillColor: '#c0392b',
+                        color: '#fff',
+                        weight: 2,
+                        opacity: 1,
+                        fillOpacity: 1
+                    }).addTo(map).bindPopup(popupContent, {
+                        maxWidth: 420,
+                        minWidth: 300
+                    });
+                });
+
+                // Fit map to show all clusters
+                if (bounds.length > 0) {
+                    map.fitBounds(bounds, { padding: [50, 50] });
+                }
+
+                // Add event delegation for thumbnail clicks
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('thumbnail')) {
+                        const imageSrc = e.target.dataset.imageSrc;
+                        const grid = e.target.closest('.thumbnail-grid');
+                        if (grid) {
+                            const thumbnails = grid.querySelectorAll('.thumbnail');
+                            const imagesArray = Array.from(thumbnails).map(t => t.dataset.imageSrc);
+                            openLightbox(imageSrc, imagesArray);
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error loading clusters:', error);
+                alert('Failed to load location data');
+            });
+    </script>
+</body>
+</html>
